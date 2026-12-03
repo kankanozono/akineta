@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiMiProduction アキネーター</title>
+  <style>
+    :root {
+      --bg: #fff7fa;
+      --card: #ffffff;
+      --primary: #ff6b9d;
+      --primary-dark: #e85285;
+      --text: #332c30;
+      --sub: #7a6e74;
+      --border: #f2dce4;
+      --shadow: 0 10px 30px rgba(255, 107, 157, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #fff5f9 0%, #f3f8ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 4px 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-mini {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--sub);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* スタート画面 */
+    .badge {
+      display: inline-block;
+      background: #ffe6f0;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .desc {
+      color: var(--sub);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ff7aa8, #ff5790);
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(255, 87, 144, 0.3);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* 質問画面 */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #f5e6ec;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, #ff85b1, #7ec8ff);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .genie-box {
+      background: #fff9fb;
+      border: 1.5px dashed #f7c6d8;
+      border-radius: 18px;
+      padding: 22px 16px;
+      margin-bottom: 20px;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .q-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ans-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.14s;
+    }
+
+    .ans-btn:hover {
+      border-color: var(--primary);
+      background: #fff5f9;
+    }
+
+    .ans-btn.yes { border-left: 6px solid #ff6b9d; }
+    .ans-btn.prob-yes { border-left: 6px solid #ffa3c2; }
+    .ans-btn.unknown { border-left: 6px solid #cbd5e1; }
+    .ans-btn.prob-no { border-left: 6px solid #93c5fd; }
+    .ans-btn.no { border-left: 6px solid #3b82f6; }
+
+    .sub-controls {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* 推測・結果画面 */
+    .avatar-wrap {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #ff7aa8, #7ec8ff);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .color-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .guess-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .profile-card {
+      background: #faf8f9;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 20px;
+      border: 1px solid #eee4e8;
+    }
+
+    .profile-card p span {
+      font-weight: 800;
+      color: var(--sub);
+      display: inline-block;
+      width: 96px;
+    }
+
+    .judge-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-correct {
+      background: #ff5790;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-wrong {
+      background: #eef4ff;
+      color: #2563eb;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 15px 10px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .share-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-x {
+      background: #111827;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* モーダル（メンバー一覧） */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 22, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      max-height: 82vh;
+      border-radius: 22px;
+      padding: 20px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5edf0;
+    }
+
+    .mini-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .mini-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎀 MiMi アキネーター</div>
+    <button class="btn-mini" onclick="openModal()">メンバー一覧 (16)</button>
+  </header>
+
+  <main>
+    <!-- スタート画面 -->
+    <section id="screen-start">
+      <div class="badge">全16名対応・ファンメイド</div>
+      <h1>あなたの推しメンバーを<br>当ててみせます！</h1>
+      <p class="desc">
+        MiMiProductionの16人の中から、頭の中で1人だけ推しを思い浮かべてください。<br>
+        いくつかの質問に答えるだけでズバリ当てます！
+      </p>
+      <button class="btn-primary" onclick="startGame()">ゲームをはじめる</button>
+    </section>
+
+    <!-- 質問画面 -->
+    <section id="screen-question" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-count">質問 1</span>
+          <span id="confidence-text">分析中...</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="genie-box">
+        <div class="q-label" id="q-category">QUESTION</div>
+        <div class="q-text" id="q-text">読み込み中...</div>
+      </div>
+
+      <div class="answers">
+        <button class="ans-btn yes" onclick="answer(2)">はい</button>
+        <button class="ans-btn prob-yes" onclick="answer(1)">たぶんそう</button>
+        <button class="ans-btn unknown" onclick="answer(0)">わからない</button>
+        <button class="ans-btn prob-no" onclick="answer(-1)">たぶん違う</button>
+        <button class="ans-btn no" onclick="answer(-2)">いいえ</button>
+      </div>
+
+      <div class="sub-controls">
+        <button class="btn-mini" id="btn-back" onclick="goBack()">← 1つ戻る</button>
+        <button class="btn-mini" onclick="startGame()">最初からやり直す</button>
+      </div>
+    </section>
+
+    <!-- 推測確認画面（当たり・外れ判定） -->
+    <section id="screen-guess" class="hidden">
+      <div class="badge" id="guess-step-badge">質問 6 問目で判明！</div>
+      <p style="font-size:0.9rem; color:var(--sub); font-weight:700; margin-bottom:10px;">
+        あなたが思い浮かべているのは…
+      </p>
+
+      <div class="avatar-wrap">
+        <div class="avatar-inner" id="guess-avatar"></div>
+      </div>
+
+      <div class="color-pill" id="guess-color">担当カラー</div>
+      <div class="guess-name" id="guess-name">メンバー名</div>
+
+      <div class="profile-card" id="guess-profile"></div>
+
+      <p style="font-size:0.95rem; font-weight:800; margin-bottom:12px;">
+        ズバリ当たっていますか？
+      </p>
+      <div class="judge-btns">
+        <button class="btn-correct" onclick="confirmHit()">はい、当たり！🎉</button>
+        <button class="btn-wrong" onclick="rejectGuess()">いいえ、違う💦</button>
+      </div>
+    </section>
+
+    <!-- 正解・シェア画面 -->
+    <section id="screen-result" class="hidden">
+      <div class="badge" id="result-badge">🎉 大正解！</div>
+      <h2 style="font-size:1.3rem; margin-bottom:14px;" id="result-title">推しを当てました！</h2>
+
+      <div class="avatar-wrap">
+        <div class="avatar-inner" id="result-avatar"></div>
+      </div>
+
+      <div class="color-pill" id="result-color">担当カラー</div>
+      <div class="guess-name" id="result-name">メンバー名</div>
+      <div class="profile-card" id="result-profile"></div>
+
+      <div class="share-box">
+        <button class="btn-x" onclick="shareX()">𝕏 (Twitter) で結果をポストする</button>
+        <button class="btn-copy" onclick="copyResult()">結果をコピーする</button>
+        <button class="btn-primary" style="margin-top:6px;" onclick="startGame()">もう一度遊ぶ</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- メンバー一覧モーダル -->
+  <div class="modal-bg hidden" id="modal-bg" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <strong style="font-size:1.05rem;">収録メンバー一覧（16名）</strong>
+        <button class="btn-mini" onclick="closeModal()">閉じる</button>
+      </div>
+      <p style="font-size:0.78rem; color:var(--sub); margin-bottom:10px;">
+        ※同じフォルダの <code>image/</code> 内に指定ファイル名の画像を置くと写真が表示されます。
+      </p>
+      <div id="member-list-container"></div>
+    </div>
+  </div>
+
+  <script>
+    // 全16名データ（画像フォルダは image/ に設定）
+    const MEMBERS = [
+      {
+        id: "minami",
+        name: "わたなべみなみ",
+        colorName: "ライトブルー",
+        colorHex: "#7dd3fc",
+        textDark: true,
+        img: "image/minami.jpg",
+        birthday: "1999/02/07",
+        origin: "埼玉県",
+        height: "155cm",
+        mbti: "INFP",
+        charm: "ほっぺと涙ぼくろ",
+        skill: "まんがを読むこと・空手（先生経験あり）",
+        likes: "チョコ・スタバ・コスメ・ハートピア",
+        traits: {
+          coolColor: 1, warmColor: -1, greenColor: -1, monoColor: -1,
+          tall: -1, student: -1, youngGen: -1,
+          kanto: 1, tohoku: -1, kansaiTokai: -1,
+          mbtiE: -1, mbtiN: 1,
+          tiktok: -1, foodDrink: 0.5, singing: -1, creative: -1,
+          sportsDance: 1, sleepy: -1, uniqueSkill: 1, charaIdol: 0.5,
+          charmFace: 1, charmParts: -1
+        }
+      },
+      {
+        id: "nami",
+        name: "鈴木南美",
+        colorName: "ピンク",
+        colorHex: "#f472b6",
+        textDark: false,
+        img: "image/nami.jpg",
+        birthday: "1999/01/15",
+        origin: "福島県",
+        height: "170cm",
+        mbti: "ESFP",
+        charm: "素直なところ！",
+        skill: "サウナ・いっぱい食べること",
+        likes: "全国のサウナ巡り・美味しいごはんとお酒",
+        traits: {
+          coolColor: -1, warmColor: 1, greenColor: -1, monoColor: -1,
+          tall: 1, student: -1, youngGen: -1,
+          kanto: -1, tohoku: 1, kansaiTokai: -1,
+          mbtiE: 1, mbtiN: -1,
+          tiktok: -1, foodDrink: 1, singing: -1, creative: -1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: -1, charaIdol: -1,
+          charmFace: -1, charmParts: -1
+        }
+      },
+      {
+        id: "egoma",
+        name: "えごまちゃん",
+        colorName: "赤",
+        colorHex: "#ef4444",
+        textDark: false,
+        img: "image/egoma.jpg",
+        birthday: "2001/07/19",
+        origin: "佐賀県",
+        height: "153cm",
+        mbti: "ENTJ",
+        charm: "声量",
+        skill: "絵を描くこと・南京玉すだれ",
+        likes: "コムドット・アニメ・漫画",
+        traits: {
+          coolColor: -1, warmColor: 1, greenColor: -1, monoColor: -1,
+          tall: -1, student: 1, youngGen: -1,
+          kanto: -1, tohoku: -1, kansaiTokai: -1,
+          mbtiE: 1, mbtiN: 1,
+          tiktok: -1, foodDrink: -1, singing: -1, creative: 1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: 1, charaIdol: -1,
+          charmFace: -1, charmParts: -1
+        }
+      },
+      {
+        id: "omegu",
+        name: "おめぐ",
+        colorName: "オレンジ",
+        colorHex: "#fb923c",
+        textDark: false,
+        img: "image/omegu.jpg",
+        birthday: "2000/06/24",
+        origin: "東京都",
+        height: "160.2cm",
+        mbti: "ENFP-A",
+        charm: "超にこにこ笑顔・ハイトーンの髪",
+        skill: "セルフネイル・カラオケ・画像加工",
+        likes: "アイドル・お酒・おいしいごはん",
+        traits: {
+          coolColor: -1, warmColor: 1, greenColor: -1, monoColor: -1,
+          tall: 1, student: -1, youngGen: -1,
+          kanto: 1, tohoku: -1, kansaiTokai: -1,
+          mbtiE: 1, mbtiN: 1,
+          tiktok: -1, foodDrink: 1, singing: 1, creative: 1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: 1, charmParts: -1
+        }
+      },
+      {
+        id: "reira",
+        name: "れいら",
+        colorName: "スカイブルー",
+        colorHex: "#38bdf8",
+        textDark: false,
+        img: "image/reira.jpg",
+        birthday: "4月9日（22歳）",
+        origin: "岩手県",
+        height: "非公開",
+        mbti: "非公開",
+        charm: "歌声・ロックな感性",
+        skill: "歌うこと",
+        likes: "邦ロック・アイドル",
+        traits: {
+          coolColor: 1, warmColor: -1, greenColor: -1, monoColor: -1,
+          tall: 0, student: -1, youngGen: -1,
+          kanto: -1, tohoku: 1, kansaiTokai: -1,
+          mbtiE: 0, mbtiN: 0,
+          tiktok: -1, foodDrink: -1, singing: 1, creative: -1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: 0, charmParts: 0
+        }
+      },
+      {
+        id: "akane",
+        name: "あかね",
+        colorName: "ホワイトブルー",
+        colorHex: "#bae6fd",
+        textDark: true,
+        img: "image/akane.jpg",
+        birthday: "2002/09/18",
+        origin: "神奈川県",
+        height: "167cm",
+        mbti: "ISFP",
+        charm: "立ち耳！",
+        skill: "お料理・農業",
+        likes: "食べること・いーっぱいねること",
+        traits: {
+          coolColor: 1, warmColor: -1, greenColor: -1, monoColor: -1,
+          tall: 1, student: -1, youngGen: -1,
+          kanto: 1, tohoku: -1, kansaiTokai: -1,
+          mbtiE: -1, mbtiN: -1,
+          tiktok: -1, foodDrink: 1, singing: -1, creative: -1,
+          sportsDance: -1, sleepy: 1, uniqueSkill: 1, charaIdol: -1,
+          charmFace: -1, charmParts: 1
+        }
+      },
+      {
+        id: "arisa",
+        name: "ありさ",
+        colorName: "ベビーピンク",
+        colorHex: "#fbcfe8",
+        textDark: true,
+        img: "image/arisa.jpg",
+        birthday: "19歳",
+        origin: "福島県",
+        height: "非公開",
+        mbti: "非公開",
+        charm: "ホワホワした雰囲気・ぽんこつ泣き虫",
+        skill: "ガチャガチャ巡り",
+        likes: "ディズニー・食べること",
+        traits: {
+          coolColor: -1, warmColor: 1, greenColor: -1, monoColor: -1,
+          tall: 0, student: 0, youngGen: 1,
+          kanto: -1, tohoku: 1, kansaiTokai: -1,
+          mbtiE: 0, mbtiN: 0,
+          tiktok: -1, foodDrink: 1, singing: -1, creative: -1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: 0, charmParts: 0
+        }
+      },
+      {
+        id: "imu",
+        name: "入江いむ",
+        colorName: "パステルイエロー",
+        colorHex: "#fef08a",
+        textDark: true,
+        img: "image/imu.jpg",
+        birthday: "2002/08/24",
+        origin: "大阪府",
+        height: "162cm",
+        mbti: "ENFJ",
+        charm: "鼻",
+        skill: "スポーツ観戦・テニス",
+        likes: "アイドル",
+        traits: {
+          coolColor: -1, warmColor: 1, greenColor: -1, monoColor: -1,
+          tall: 1, student: -1, youngGen: -1,
+          kanto: -1, tohoku: -1, kansaiTokai: 1,
+          mbtiE: 1, mbtiN: 1,
+          tiktok: -1, foodDrink: -1, singing: -1, creative: -1,
+          sportsDance: 1, sleepy: -1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: -1, charmParts: 1
+        }
+      },
+      {
+        id: "momoka",
+        name: "ももか",
+        colorName: "ダスティーピンク",
+        colorHex: "#d88c9a",
+        textDark: false,
+        img: "image/momoka.jpg",
+        birthday: "2005/03/10",
+        origin: "兵庫県（神戸）",
+        height: "166cm",
+        mbti: "ENFJ",
+        charm: "パッチリ目",
+        skill: "カフェめぐり・ダンス（看護学生）",
+        likes: "キティちゃん",
+        traits: {
+          coolColor: -1, warmColor: 1, greenColor: -1, monoColor: -1,
+          tall: 1, student: 1, youngGen: 1,
+          kanto: -1, tohoku: -1, kansaiTokai: 1,
+          mbtiE: 1, mbtiN: 1,
+          tiktok: -1, foodDrink: 0.5, singing: -1, creative: -1,
+          sportsDance: 1, sleepy: -1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: -1, charmParts: 1
+        }
+      },
+      {
+        id: "hanamyu",
+        name: "はなみゅ",
+        colorName: "ラベンダー",
+        colorHex: "#d8b4fe",
+        textDark: true,
+        img: "image/hanamyu.jpg",
+        birthday: "2007/02/17",
+        origin: "埼玉県",
+        height: "163cm",
+        mbti: "ISFP",
+        charm: "下まつげ長めかも、、？",
+        skill: "音楽をきくこと・どこでもたくさん寝れること",
+        likes: "推し活（乃木坂46とNiziU）",
+        traits: {
+          coolColor: 1, warmColor: -1, greenColor: -1, monoColor: -1,
+          tall: 1, student: 0, youngGen: 1,
+          kanto: 1, tohoku: -1, kansaiTokai: -1,
+          mbtiE: -1, mbtiN: -1,
+          tiktok: -1, foodDrink: -1, singing: 0.5, creative: -1,
+          sportsDance: -1, sleepy: 1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: -1, charmParts: 1
+        }
+      },
+      {
+        id: "haibi",
+        name: "はいび",
+        colorName: "ミントグリーン",
+        colorHex: "#6ee7b7",
+        textDark: true,
+        img: "image/haibi.jpg",
+        birthday: "2005/08/14",
+        origin: "茨城県",
+        height: "154cm",
+        mbti: "ENFP",
+        charm: "声、笑顔",
+        skill: "ペットカメラを見ること・ピアノ（大学生）",
+        likes: "ちいかわ・マリーちゃん・もふすけ",
+        traits: {
+          coolColor: 0.5, warmColor: -1, greenColor: 1, monoColor: -1,
+          tall: -1, student: 1, youngGen: 1,
+          kanto: 1, tohoku: -1, kansaiTokai: -1,
+          mbtiE: 1, mbtiN: 1,
+          tiktok: 1, foodDrink: -1, singing: 0.5, creative: -1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: 1, charmParts: -1
+        }
+      },
+      {
+        id: "yuin",
+        name: "ゆいん",
+        colorName: "ミルキーグリーン",
+        colorHex: "#bbf7d0",
+        textDark: true,
+        img: "image/yuin.jpg",
+        birthday: "2005/11/15",
+        origin: "静岡県",
+        height: "158cm",
+        mbti: "ENFJ",
+        charm: "丸顔",
+        skill: "カフェ巡り・寝ること食べること",
+        likes: "コーヒー・ディズニー",
+        traits: {
+          coolColor: -1, warmColor: -1, greenColor: 1, monoColor: -1,
+          tall: -1, student: -1, youngGen: 1,
+          kanto: -1, tohoku: -1, kansaiTokai: 1,
+          mbtiE: 1, mbtiN: 1,
+          tiktok: -1, foodDrink: 1, singing: -1, creative: -1,
+          sportsDance: -1, sleepy: 1, uniqueSkill: -1, charaIdol: 1,
+          charmFace: 1, charmParts: -1
+        }
+      },
+      {
+        id: "saya",
+        name: "さや",
+        colorName: "クリームホワイト",
+        colorHex: "#fef9c3",
+        textDark: true,
+        img: "image/saya.jpg",
+        birthday: "2004/04/24",
+        origin: "兵庫県",
+        height: "160cm",
+        mbti: "INFP-T",
+        charm: "えくぼ、猫目、よく笑う",
+        skill: "カラオケ・お菓子作り・歌作り・パスタを鍋に綺麗に広げる",
+        likes: "空・歌うこと・美味しいものを食べること",
+        traits: {
+          coolColor: -1, warmColor: -1, greenColor: -1, monoColor: 1,
+          tall: 1, student: -1, youngGen: -1,
+          kanto: -1, tohoku: -1, kansaiTokai: 1,
+          mbtiE: -1, mbtiN: 1,
+          tiktok: 1, foodDrink: 1, singing: 1, creative: 1,
+          sportsDance: -1, sleepy: 1, uniqueSkill: 1, charaIdol: -1,
+          charmFace: 1, charmParts: 1
+        }
+      },
+      {
+        id: "kohada",
+        name: "こはだ",
+        colorName: "おさかなグリーン",
+        colorHex: "#34d399",
+        textDark: true,
+        img: "image/kohada.jpg",
+        birthday: "2003/01/16",
+        origin: "東京都",
+        height: "154cm",
+        mbti: "INFP",
+        charm: "黒目（ChatGPT調べ）",
+        skill: "配信・アニメやドラマのセリフを覚えること",
+        likes: "犬・アニメ（HUNTER×HUNTER等）・絵・歌",
+        traits: {
+          coolColor: -1, warmColor: -1, greenColor: 1, monoColor: -1,
+          tall: -1, student: -1, youngGen: -1,
+          kanto: 1, tohoku: -1, kansaiTokai: -1,
+          mbtiE: -1, mbtiN: 1,
+          tiktok: -1, foodDrink: -1, singing: 1, creative: 1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: 1, charaIdol: 0.5,
+          charmFace: -1, charmParts: 1
+        }
+      },
+      {
+        id: "nao",
+        name: "小春なお",
+        colorName: "ホワイトパープル",
+        colorHex: "#e9d5ff",
+        textDark: true,
+        img: "image/nao.jpg",
+        birthday: "非公開",
+        origin: "秋田県",
+        height: "非公開",
+        mbti: "非公開",
+        charm: "ねことラーメン愛",
+        skill: "非公開",
+        likes: "ねこ・ラーメン",
+        traits: {
+          coolColor: 1, warmColor: -1, greenColor: -1, monoColor: -1,
+          tall: 0, student: 0, youngGen: 0,
+          kanto: -1, tohoku: 1, kansaiTokai: -1,
+          mbtiE: 0, mbtiN: 0,
+          tiktok: -1, foodDrink: 1, singing: -1, creative: -1,
+          sportsDance: -1, sleepy: -1, uniqueSkill: -1, charaIdol: -1,
+          charmFace: 0, charmParts: 0
+        }
+      },
+      {
+        id: "sakura",
+        name: "さくら",
+        colorName: "さくらピンク",
+        colorHex: "#f9a8d4",
+        textDark: true,
+        img: "image/sakura.jpg",
+        birthday: "2002/09/27",
+        origin: "静岡県",
+        height: "152cm",
+        mbti: "ESFP",
+        charm: "伸びの良いほっぺた",
+        skill: "うたうこと！！！・お絵描き・ゴルフ",
+        likes: "お酒を飲む・お菓子/料理作り→食べる",
+        traits: {
+          coolColor: -1, warmColor: 1, greenColor: -1, monoColor: -1,
+          tall: -1, student: -1, youngGen: -1,
+          kanto: -1, tohoku: -1, kansaiTokai: 1,
+          mbtiE: 1, mbtiN: -1,
+          tiktok: -1, foodDrink: 1, singing: 1, creative: 1,
+          sportsDance: 1, sleepy: -1, uniqueSkill: -1, charaIdol: -1,
+          charmFace: 1, charmParts: -1
+        }
+      }
+    ];
+
+    // 質問バンク
+    const QUESTIONS = [
+      { key: "warmColor", cat: "担当カラー", text: "担当カラーは暖色系（赤・ピンク・オレンジ・イエロー）ですか？" },
+      { key: "coolColor", cat: "担当カラー", text: "担当カラーは寒色系（青・水色・ラベンダー・パープル系）ですか？" },
+      { key: "greenColor", cat: "担当カラー", text: "担当カラーは緑系（ミント・ミルキー・おさかなグリーン）ですか？" },
+      { key: "monoColor", cat: "担当カラー", text: "担当カラーは白系（クリームホワイト）ですか？" },
+      { key: "tall", cat: "ビジュアル", text: "身長は160cm以上ありますか？" },
+      { key: "kanto", cat: "出身地", text: "関東地方（東京・神奈川・埼玉・茨城）の出身ですか？" },
+      { key: "tohoku", cat: "出身地", text: "東北地方（福島・秋田・岩手）の出身ですか？" },
+      { key: "kansaiTokai", cat: "出身地", text: "関西地方（大阪・兵庫）または東海地方（静岡）の出身ですか？" },
+      { key: "student", cat: "プロフィール", text: "現役の学生（大学生・看護学生など）ですか？" },
+      { key: "youngGen", cat: "年齢・世代", text: "2005年以降生まれ（19歳〜21歳くらいの年少世代）ですか？" },
+      { key: "mbtiE", cat: "性格・MBTI", text: "MBTIは「E（外向型）」から始まりますか？" },
+      { key: "mbtiN", cat: "性格・MBTI", text: "MBTIに「N（直観型）」が入っていますか？（INFP / ENFP / ENFJ / ENTJ）" },
+      { key: "tiktok", cat: "配信スタイル", text: "最近TikTokで配信していますか？" },
+      { key: "foodDrink", cat: "好きなもの", text: "お酒を飲むことや、美味しいもの・ラーメンを食べることが好きですか？" },
+      { key: "singing", cat: "趣味・特技", text: "歌うこと・カラオケや音楽を聴くことが趣味・特技ですか？" },
+      { key: "creative", cat: "趣味・特技", text: "絵を描くことや、画像加工・お菓子作りなど「何かを作ること」が得意ですか？" },
+      { key: "sportsDance", cat: "趣味・特技", text: "スポーツや武道・ダンスの経験（空手・ダンス・テニス・ゴルフ）がありますか？" },
+      { key: "sleepy", cat: "ライフスタイル", text: "睡眠（寝ること）が特技、またはお布団が大好きですか？" },
+      { key: "uniqueSkill", cat: "個性・ネタ", text: "「空手先生」「南京玉すだれ」「農業」「パスタ広げ」「セリフ暗記」などクセ強な特技がありますか？" },
+      { key: "charaIdol", cat: "好きなもの", text: "キャラクター（ちいかわ・キティ・ディズニー等）やアイドル・推し活が好きですか？" },
+      { key: "charmFace", cat: "チャームポイント", text: "チャームポイントは「笑顔」や「ほっぺ・えくぼ・丸顔」など表情や輪郭ですか？" },
+      { key: "charmParts", cat: "チャームポイント", text: "チャームポイントは「目・まつげ・耳・鼻」など顔のパーツですか？" }
+    ];
+
+    let scores = {};
+    let excludedIds = new Set();
+    let askedKeys = [];
+    let history = [];
+    let currentQuestion = null;
+    let currentGuess = null;
+
+    function initMemberListModal() {
+      const container = document.getElementById("member-list-container");
+      container.innerHTML = MEMBERS.map(m => `
+        <div class="member-row">
+          <div class="mini-icon" style="background:${m.colorHex}; color:${m.textDark ? '#332c30' : '#fff'};">
+            <img src="${m.img}" alt="${m.name}" onerror="this.style.display='none'; this.parentElement.textContent='${m.name[0]}';">
+          </div>
+          <div style="flex:1;">
+            <div style="font-weight:800; font-size:0.92rem;">${m.name}</div>
+            <div style="font-size:0.76rem; color:var(--sub);">
+              ${m.colorName} / ${m.origin} / <code>${m.img}</code>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal() {
+      document.getElementById("modal-bg").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-bg").classList.add("hidden");
+    }
+
+    function showScreen(id) {
+      ["screen-start", "screen-question", "screen-guess", "screen-result"].forEach(s => {
+        document.getElementById(s).classList.add("hidden");
+      });
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function startGame() {
+      scores = {};
+      MEMBERS.forEach(m => scores[m.id] = 0);
+      excludedIds = new Set();
+      askedKeys = [];
+      history = [];
+      currentGuess = null;
+      nextStep(false);
+    }
+
+    function getActiveCandidates() {
+      return MEMBERS
+        .filter(m => !excludedIds.has(m.id))
+        .map(m => ({ member: m, score: scores[m.id] }))
+        .sort((a, b) => b.score - a.score);
+    }
+
+    function selectBestQuestion(candidates) {
+      const available = QUESTIONS.filter(q => !askedKeys.includes(q.key));
+      if (available.length === 0) return null;
+
+      const topSubset = candidates.slice(0, Math.min(6, candidates.length));
+      let bestQ = null;
+      let bestScore = -1;
+
+      for (const q of available) {
+        let yesCount = 0;
+        let noCount = 0;
+        let knownCount = 0;
+
+        for (const c of topSubset) {
+          const val = c.member.traits[q.key] ?? 0;
+          if (val > 0) { yesCount++; knownCount++; }
+          else if (val < 0) { noCount++; knownCount++; }
+        }
+
+        if (yesCount === 0 || noCount === 0) continue;
+
+        const balance = Math.min(yesCount, noCount) * 2 + knownCount * 0.3;
+        if (balance > bestScore) {
+          bestScore = balance;
+          bestQ = q;
+        }
+      }
+
+      if (!bestQ) {
+        bestQ = available[0];
+      }
+      return bestQ;
+    }
+
+    function nextStep(forceExtraQuestion = false) {
+      const candidates = getActiveCandidates();
+
+      if (candidates.length === 0) {
+        alert("候補がいなくなってしまいました！最初からもう一度試してみてね。");
+        startGame();
+        return;
+      }
+
+      if (candidates.length === 1) {
+        showGuess(candidates[0].member);
+        return;
+      }
+
+      const top = candidates[0];
+      const second = candidates[1];
+      const gap = top.score - second.score;
+      const availableQ = QUESTIONS.filter(q => !askedKeys.includes(q.key));
+
+      if (!forceExtraQuestion && askedKeys.length >= 4 && gap >= 4.2) {
+        showGuess(top.member);
+        return;
+      }
+
+      if (availableQ.length === 0) {
+        showGuess(top.member);
+        return;
+      }
+
+      currentQuestion = selectBestQuestion(candidates);
+      renderQuestion(candidates);
+      showScreen("screen-question");
+    }
+
+    function renderQuestion(candidates) {
+      const qNum = askedKeys.length + 1;
+      document.getElementById("q-count").textContent = `質問 ${qNum} 問目`;
+      document.getElementById("q-category").textContent = currentQuestion.cat;
+      document.getElementById("q-text").textContent = currentQuestion.text;
+
+      const topScore = candidates[0].score;
+      const secondScore = candidates[1] ? candidates[1].score : topScore - 5;
+      const gap = Math.max(0, topScore - secondScore);
+      const pct = Math.min(95, Math.max(12, Math.round(15 + askedKeys.length * 9 + gap * 10)));
+
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("confidence-text").textContent =
+        pct >= 75 ? "もうすぐ絞り込めそう！" : pct >= 45 ? "特徴が見えてきた…" : "推測中…";
+
+      document.getElementById("btn-back").disabled = history.length === 0;
+      document.getElementById("btn-back").style.opacity = history.length === 0 ? "0.4" : "1";
+    }
+
+    function answer(weight) {
+      if (!currentQuestion) return;
+
+      history.push({
+        question: currentQuestion,
+        scoresSnapshot: { ...scores },
+        excludedSnapshot: new Set(excludedIds)
+      });
+
+      const key = currentQuestion.key;
+      askedKeys.push(key);
+
+      for (const m of MEMBERS) {
+        if (excludedIds.has(m.id)) continue;
+        const trait = m.traits[key] ?? 0;
+        if (weight !== 0 && trait !== 0) {
+          scores[m.id] += trait * weight;
+        }
+      }
+
+      nextStep(false);
+    }
+
+    function goBack() {
+      if (history.length === 0) return;
+      const prev = history.pop();
+      scores = prev.scoresSnapshot;
+      excludedIds = prev.excludedSnapshot;
+      askedKeys.pop();
+      currentQuestion = prev.question;
+
+      const candidates = getActiveCandidates();
+      renderQuestion(candidates);
+      showScreen("screen-question");
+    }
+
+    function renderAvatar(elId, member) {
+      const el = document.getElementById(elId);
+      el.style.background = member.colorHex;
+      el.style.color = member.textDark ? "#332c30" : "#ffffff";
+      el.innerHTML = `<img src="${member.img}" alt="${member.name}" onerror="this.remove(); document.getElementById('${elId}').textContent='${member.name[0]}';">`;
+    }
+
+    function renderProfileHtml(member) {
+      return `
+        <p><span>誕生日</span>${member.birthday}</p>
+        <p><span>出身地</span>${member.origin}</p>
+        <p><span>身長 / MBTI</span>${member.height} / ${member.mbti}</p>
+        <p><span>チャーム</span>${member.charm}</p>
+        <p><span>趣味・特技</span>${member.skill}</p>
+        <p><span>好きなもの</span>${member.likes}</p>
+      `;
+    }
+
+    function showGuess(member) {
+      currentGuess = member;
+      document.getElementById("guess-step-badge").textContent = `質問 ${askedKeys.length} 問目で推測！`;
+      renderAvatar("guess-avatar", member);
+
+      const pill = document.getElementById("guess-color");
+      pill.textContent = `担当カラー：${member.colorName}`;
+      pill.style.background = member.colorHex;
+      pill.style.color = member.textDark ? "#332c30" : "#ffffff";
+
+      document.getElementById("guess-name").textContent = member.name;
+      document.getElementById("guess-profile").innerHTML = renderProfileHtml(member);
+      showScreen("screen-guess");
+    }
+
+    function rejectGuess() {
+      if (!currentGuess) return;
+      excludedIds.add(currentGuess.id);
+
+      const remaining = getActiveCandidates();
+      if (remaining.length === 0) {
+        alert("全メンバーを候補から除外してしまいました！最初からもう一度試してみてね。");
+        startGame();
+        return;
+      }
+
+      if (remaining.length === 1) {
+        showGuess(remaining[0].member);
+        return;
+      }
+
+      nextStep(true);
+    }
+
+    function confirmHit() {
+      if (!currentGuess) return;
+      const m = currentGuess;
+
+      document.getElementById("result-badge").textContent = `🎉 ${askedKeys.length} 問目で大正解！`;
+      document.getElementById("result-title").textContent = `あなたの推しは「${m.name}」でした！`;
+      renderAvatar("result-avatar", m);
+
+      const pill = document.getElementById("result-color");
+      pill.textContent = `担当カラー：${m.colorName}`;
+      pill.style.background = m.colorHex;
+      pill.style.color = m.textDark ? "#332c30" : "#ffffff";
+
+      document.getElementById("result-name").textContent = m.name;
+      document.getElementById("result-profile").innerHTML = renderProfileHtml(m);
+      showScreen("screen-result");
+    }
+
+    function getShareText() {
+      return `🎀 MiMiProduction アキネーター\n質問 ${askedKeys.length} 問目で推しメンバー「${currentGuess.name}」を当てられました！✨\n#MiMiProduction`;
+    }
+
+    function shareX() {
+      const text = encodeURIComponent(getShareText());
+      window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
+    }
+
+    function copyResult() {
+      navigator.clipboard.writeText(getShareText()).then(() => {
+        alert("結果をクリップボードにコピーしました！");
+      });
+    }
+
+    initMemberListModal();
+  </script>
+</body>
+</html>
